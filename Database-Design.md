@@ -8,7 +8,7 @@ I designed the database assuming that we will use AWS s3 buckets to store the te
 
 ![club_website_schema drawio](https://github.com/user-attachments/assets/33326304-913c-4fa2-af9d-6730eae0947d)
 
-It is costly (and slow) to read small string data from s3 buckets. I decided we should store the title and author info in the database. It is a faster lookup.
+It is costly (and slow) to read small string data from s3 buckets. I think we should store the title and author info in the database. It is a faster lookup.
 
 When navigating the website, a user should see each blogs title and author. We should only perform a s3 lookup if the user clicks on the title. Once the blog/event text data has been requested, then we can render the text info on the webpage. This design strategy minimizes s3 read requests to only those needed, significantly reducing costs if users only read a subset of blogs or events.
 
@@ -20,7 +20,7 @@ Using this strategy, scrolling through the blogs/events page will not trigger s3
 # Schema Design Reasoning
 
 ### users
-I decided to use "user_id" instead of just the "password_hash" as the primary key of users, because I want to avoid errors occurring if/when a user forgets their password and changes it.
+I think it's best to use "user_id" instead of just the "password_hash" as the primary key of users, because I want to avoid errors occurring if/when a user forgets their password and changes it.
 
 ### blogs
 Similarly, blogs use "blog_id" to abstract the s3_pointer to an attribute, rather than part of the primary key. 
