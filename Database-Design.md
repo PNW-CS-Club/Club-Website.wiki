@@ -2,7 +2,7 @@ One of the primary focuses of this design is maintaining cost-effective operatio
 
 Any constructive criticism or suggestions are welcome!
 
-### Design logic ### 
+# Design logic
 
 I designed the database assuming that we will use AWS s3 buckets to store the text data. If we use an alternative solution, it might be a good idea to change this design. 
 
@@ -17,15 +17,15 @@ Displaying the title and author information by fetching from the PostgreSQL data
 Using this strategy, scrolling through the blogs/events page will not trigger s3 reads.
 
 
-### Schema Design Reasoning ### 
+# Schema Design Reasoning
 
-# users
+### users
 I decided to use "user_id" instead of just the "password_hash" as the primary key of users, because I want to avoid errors occurring if/when a user forgets their password and changes it.
 
-# blogs
+### blogs
 Similarly, blogs use "blog_id" to abstract the s3_pointer to an attribute, rather than part of the primary key. 
 
-# events
+### events
 Practically identical to "blogs"
 
 
