@@ -6,7 +6,9 @@ Any constructive criticism or suggestions are welcome!
 
 I designed the database assuming that we will use AWS s3 buckets to store the text data. If we use an alternative solution, it might be a good idea to change this design. 
 
-![club_website_schema drawio](https://github.com/user-attachments/assets/33326304-913c-4fa2-af9d-6730eae0947d)
+
+![club_website_schema drawio](https://github.com/user-attachments/assets/af48b5e2-8532-4783-9539-93c6fcdff353)
+
 
 It is costly (and slow) to read small string data from s3 buckets. I think we should store the title and author info in the database. It is a faster lookup.
 
@@ -19,17 +21,19 @@ Using this strategy, scrolling through the blogs/events page will not trigger s3
 
 # Schema Design Reasoning
 
-### users
-I think it's best to use "user_id" instead of just the "password_hash" as the primary key of users, because I want to avoid errors occurring if/when a user forgets their password and changes it.
+### Users
+I think it's best to use "username" instead of just the "password_hash" as the primary key of users, because I want to avoid errors occurring if/when a user forgets their password and changes it.
 
-### blogs
-Similarly, blogs use "blog_id" to abstract the s3_pointer to an attribute, rather than part of the primary key. 
+Using this strategy, usernames must be unique.
 
-### events
+### Blogs
+Blogs use "blog_id" to abstract the s3_pointer to an attribute, rather than part of the primary key. 
+
+### Events
 Practically identical to "blogs"
 
 
 
-I abstracted the s_3 pointers and hashed passwords to attributes, and created unique "id" primary keys to keep back-end logic simple and easy to manage when a user changes their password or if the s3 pointers change.
+I abstracted the s_3 pointers to an attribute and created unique "id" primary keys to keep back-end logic simple and easy to manage.
 
 If this was a bad idea, please let me know. I'd be glad to remove the "id" primary keys from the design and use the hashed passwords and s3 pointers as primary keys instead.
