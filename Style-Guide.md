@@ -13,6 +13,8 @@
 * campus gold: #E6B10E
 * campus black: #000000
 
+* on-hover gold: #C49917
+
 1. Possible Color:
 <img width="226" alt="green" src="https://github.com/user-attachments/assets/a9687aa1-66ea-4b37-b650-66996a27ee74">
 
