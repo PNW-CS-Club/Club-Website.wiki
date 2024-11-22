@@ -7,7 +7,7 @@ Any constructive criticism or suggestions are welcome!
 I designed the database assuming that we will use AWS s3 buckets to store the text data. If we use an alternative solution, it might be a good idea to change this design. 
 
 
-![club_website_schema drawio](https://github.com/user-attachments/assets/af48b5e2-8532-4783-9539-93c6fcdff353)
+![image](https://github.com/user-attachments/assets/5010867b-8c51-4215-b26f-f74b8f883035)
 
 
 It is costly (and slow) to read small string data from s3 buckets. I think we should store the title and author info in the database. It is a faster lookup.
